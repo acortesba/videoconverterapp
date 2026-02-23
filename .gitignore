@@ -1,0 +1,28 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+
+# FFmpeg — auto-downloaded by the app
+ffmpeg_bin/
+
+# Converted output files
+converted/
+app/converted/
+
+# Windows shortcuts — generated automatically by run.bat
+*.lnk
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Build / dist
+dist/
+build/

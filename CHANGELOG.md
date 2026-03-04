@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.1] — 2026-03-04
+
+### Fixed
+- **Cross-Format Conversion Bug**: Fixed a critical issue where FFmpeg would crash when converting to formats other than MP4 (like MKV or AVI) due to an incompatible `-movflags +faststart` flag being mistakenly applied to all outputs.
+
+### Changed
+- **Premium App Icon**: Added a beautiful, AI-generated custom liquid-glass icon to the application window, taskbar, and the desktop launcher.
+- **Silent Launcher**: Updated `run.bat` to create a completely silent `Video Converter` shortcut on the desktop. The app now opens instantly with zero console windows flash, offering a professional native-app experience.
 ## [1.5.0] — 2026-02-23
 
 ### Added

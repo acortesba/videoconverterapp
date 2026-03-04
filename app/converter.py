@@ -895,11 +895,12 @@ class ConverterApp(ctk.CTk):
             ))
             self._set_status(f"Converting {i}/{total}: {short_name}")
 
+            format_flags = ["-movflags", "+faststart"] if out_fmt in ("mp4", "mov", "m4v") else []
             cmd = (
                 [ffmpeg, "-y", "-i", src]
                 + profile["vargs"]
                 + aargs
-                + ["-movflags", "+faststart"]
+                + format_flags
                 + ["-progress", "pipe:1", "-nostats"]
                 + [str(out)]
             )

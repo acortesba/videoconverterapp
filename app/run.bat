@@ -28,15 +28,6 @@ set "PYW=%ROOT%\.venv\Scripts\pythonw.exe"
 set "SCR=%~dp0converter.py"
 set "ICO=%~dp0app_icon.ico"
 
-powershell -NoProfile -WindowStyle Hidden -Command ^
-  "$ws = New-Object -ComObject WScript.Shell;" ^
-  "$sc = $ws.CreateShortcut('%LNK%');" ^
-  "$sc.TargetPath = '%PYW%';" ^
-  "$sc.Arguments = '\""%SCR%\"';" ^
-  "$sc.WorkingDirectory = '%~dp0';" ^
-  "$sc.IconLocation = '%ICO%';" ^
-  "$sc.Description = 'Universal Video Converter';" ^
-  "$sc.Save()"
-
+powershell -NoProfile -WindowStyle Hidden -Command "$ws = New-Object -ComObject WScript.Shell; $sc = $ws.CreateShortcut('%LNK%'); $sc.TargetPath = '%PYW%'; $sc.Arguments = '\"%SCR%\"'; $sc.WorkingDirectory = '%~dp0'; $sc.IconLocation = '%ICO%'; $sc.Description = 'Universal Video Converter'; $sc.Save()"
 :: ── Launch silently (no console window) ─────────────────────────────────────
 start "" "%ROOT%\.venv\Scripts\pythonw.exe" "%~dp0converter.py"
